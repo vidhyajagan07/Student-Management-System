@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Management System</title>
 <style>
 body {
@@ -40,7 +41,7 @@ button {
 <form id="form">
 <input id="name" placeholder="Student Name" required>
 <input id="dept" placeholder="Department" required>
-<button>Add Student</button>
+<button type="submit">Add Student</button>
 </form>
 
 <input id="search" placeholder="Search student">
@@ -49,21 +50,30 @@ button {
 </div>
 
 <script>
+const form = document.getElementById("form");
+const nameInput = document.getElementById("name");
+const deptInput = document.getElementById("dept");
+const search = document.getElementById("search");
+const list = document.getElementById("list");
+
 let students = JSON.parse(localStorage.getItem("students") || "[]");
 
 function show() {
     list.innerHTML = "";
     students.forEach((s,i) => {
         if(!s.name.toLowerCase().includes(search.value.toLowerCase())) return;
+
         let div = document.createElement("div");
         div.className = "student";
         div.textContent = s.name + " - " + s.dept;
+
         let btn = document.createElement("button");
         btn.textContent = "Delete";
         btn.onclick = () => {
             students.splice(i,1);
             save();
         };
+
         div.appendChild(btn);
         list.appendChild(div);
     });
@@ -76,9 +86,13 @@ function save() {
 
 form.onsubmit = e => {
     e.preventDefault();
-    students.push({name:name.value, dept:dept.value});
-    save();
+    students.push({
+        name: nameInput.value,
+        dept: deptInput.value
+    });
+    search.value = "";
     form.reset();
+    save();
 };
 
 search.oninput = show;
